@@ -295,6 +295,7 @@ int main(void)
       ServoPosition_SetPosition(&servo_second_arm, v3);
       //test
       //test
+      //test
       // if(a>=1.0||a<=0.0)
       // {
       //   b=!b;
