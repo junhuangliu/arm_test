@@ -294,18 +294,18 @@ int main(void)
       ServoPosition_SetPosition(&servo_first_arm, v2);
       ServoPosition_SetPosition(&servo_second_arm, v3);
       
-      // if(a>=1.0||a<=0.0)
-      // {
-      //   b=!b;
-      // }
-      // if(b)
-      // {
-      //   a+=0.01;
-      // }
-      // else
-      // {
-      //   a-=0.01;
-      // }
+      if(a>=1.0||a<=0.0)
+      {
+        b=!b;
+      }
+      if(b)
+      {
+        a+=0.01;
+      }
+      else
+      {
+        a-=0.01;
+      }
     
   }
   /* USER CODE END 3 */
