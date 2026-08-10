@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "STM32H7 Debug (DAP)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "serverpath": "${config:cortex-debug.openocdPath}",
+            "gdbPath": "${config:cortex-debug.gdbPath}",
+            "cwd": "${workspaceFolder}",
+            "executable": "${command:cmake.launchTargetPath}",
+            "configFiles": [
+                "${workspaceFolder}/openocd_debug.cfg"
+            ],
+            "runToEntryPoint": "main",
+            "device": "STM32H743II",
+            "svdFile": ""
+        }
+    ]
+}

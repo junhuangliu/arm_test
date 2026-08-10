@@ -1,0 +1,41 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build",
+            "type": "cmake",
+            "command": "build",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash",
+            "type": "process",
+            "command": "${config:cortex-debug.openocdPath}",
+            "args": [
+                "-f",
+                "interface/cmsis-dap.cfg",
+                "-f",
+                "target/stm32h7x.cfg",
+                "-c",
+                "transport select swd",
+                "-c",
+                "adapter speed 5000",
+                "-c",
+                "program {${command:cmake.launchTargetPath}} verify reset exit"
+            ],
+            "group": "none",
+            "dependsOn": [],
+            "problemMatcher": []
+        },
+        {
+            "label": "Build + Flash",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Build",
+                "Flash"
+            ],
+            "problemMatcher": []
+        },
+    ]
+}
