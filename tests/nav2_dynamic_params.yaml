@@ -57,7 +57,7 @@ global_costmap:
           raytrace_range: 4.0
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        inflation_radius: 0.05
+        inflation_radius: 0.2
         cost_scaling_factor: 5.0
 
 local_costmap:
@@ -87,7 +87,7 @@ local_costmap:
           raytrace_range: 4.0
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
-        inflation_radius: 0.05
+        inflation_radius: 0.2
         cost_scaling_factor: 5.0
 
 planner_server:

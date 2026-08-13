@@ -32,19 +32,33 @@
             approach_velocity_scaling_dist: 0.3  # 将减速距离改小
             min_approach_linear_velocity: 0.12  # 将最低速度提高
     2
-            方案二：降低触发原地旋转的阈值
-        如果依然希望最后旋转，但避免小偏差也触发高速旋转，可以调大 rotate_to_heading_min_angle，让控制器只在角度偏差较大时才旋转。
+        方案二：降低触发原地旋转的阈值
+    如果依然希望最后旋转，但避免小偏差也触发高速旋转，可以调大 rotate_to_heading_min_angle，让控制器只在角度偏差较大时才旋转。
 
-        yaml
-        controller_server:
-        ros__parameters:
-            FollowPath:
-            rotate_to_heading_min_angle: 0.3   # 原来是 0.1，改为 0.3 或更大
-        方案三：直接降低最大旋转速度
-        如果您能接受更慢的旋转，可以直接改 max_vel_theta，这样 0.8 倍率后的速度也会降低（例如改为 0.25，则旋转速度为 0.2）。
+    yaml
+    controller_server:
+    ros__parameters:
+        FollowPath:
+        rotate_to_heading_min_angle: 0.3   # 原来是 0.1，改为 0.3 或更大
+    方案三：直接降低最大旋转速度
+    如果您能接受更慢的旋转，可以直接改 max_vel_theta，这样 0.8 倍率后的速度也会降低（例如改为 0.25，则旋转速度为 0.2）。
 
-        yaml
-        controller_server:
-        ros__parameters:
-            FollowPath:
-            max_vel_theta: 0.25   # 原来 0.4
+    yaml
+    controller_server:
+    ros__parameters:
+        FollowPath:
+        max_vel_theta: 0.25   # 原来 0.4
+
+##problem
+避障半径过小问题
+
+##solution
+        inflation_radius: 0.2
+        # global_costmap 和 local_costmap 中
+        resolution: 0.2         # 原来是 0.2
+        inflation_radius: 0.2    # 原来是 0.05
+
+        避障比较可行，但，在无需避障的障碍物仍然会小幅度躲避
+##problem
+        时常出现abroted：106，107，0，105
+        需要上电自启动程序配置
