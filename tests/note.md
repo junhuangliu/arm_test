@@ -62,3 +62,15 @@
 ##problem
         时常出现abroted：106，107，0，105
         需要上电自启动程序配置
+
+#添加了开机自启动命令
+        1. 确认服务文件是否存在
+        ls -l /etc/systemd/system/stm-listen.service
+        2. 确认是否关闭
+        systemctl is-enabled stm-listen.service
+        3. 关闭
+        sudo systemctl disable stm-listen.service
+        4. 开启
+        sudo systemctl enable stm-listen.service
+
+##修改了STMcom.py添加了障碍物位置，添加了obstacles.py文件，关闭了开机自启动，obstacles.py仍未加入slam_nav.sh中
